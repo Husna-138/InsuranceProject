@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     {% load static %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script> 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insurance Company</title>
+   <style>
+    
+       @media (min-width:576px) {    
+            .vertical-nav {
+                position: fixed;
+                top: 56px;
+                left: 0;
+                width: 200px;
+                height: 100%;
+                background-color: #f8f8f8;
+                overflow-y: auto;
+                padding-top: 30px
+              }
+              
+              li:hover{
+                background-color: red;
+              }
+              .navbar {
+                position: fixed;
+                top: 0;
+    width: 100%;
+    z-index: 1000;
+              }
+             
+            }
+            .custom-card {
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  overflow: hidden;
+}
+
+.custom-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card-title {
+  color: #0d6efd;
+  font-weight: 600;
+}
+
+.card-text {
+  color: #6c757d;
+  font-size: 0.95rem;
+}
+
+.btn-primary {
+  background-color: #0d6efd;
+  border: none;
+  transition: background-color 0.3s;
+}
+
+.btn-primary:hover {
+  background-color: #0b5ed7;
+}
+
+             </style>
+        
+
+
+   
+</head>
+<body style="background-image: url('{% static "image/admin.avif" %}');background-repeat:no-repeat;background-size:cover;">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand" href="" style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; margin-left: 30px;" >InsureLife</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                      <span class="navbar-toggler-icon"></span>
+                  </button>
+            <!-- (VERTICAL NAVBAR) -->
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav mr-auto flex-column vertical-nav bg-primary">
+            <li class="nav-item">
+              <a class="nav-link text-white" href="{% url 'admindashboard' %}">Admin Dashboard
+              
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="{% url 'add_agent' %}">Add Agent</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="{% url 'view_agent' %}">View Agent</a>
+            </li> 
+            <li class="nav-item ">
+              <a class="nav-link text-white" href="{% url 'add_campaign' %}">Add Campaign</a>
+            </li>
+            </li>
+            <li class="nav-item"> 
+              <a class="nav-link text-white" href="{% url 'view_campaign' %}">View Campaign</a>
+            </li>
+            <a class="btn btn-warning" href="{% url 'logout' %}" role="button" style="width: 100px;margin-left: 30px;margin-top: 30px;">LogOut</a>
+      </ul>
+    </div>
+</nav>
+<div class="container py-5">
+    <h2 class="text-center mb-5" style="margin-top: 100px;">Clients Collected</h2>
+
+    {% if client %}
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+        <div class="col">
+          <div class="card custom-card h-100">
+            <div class="card-body">
+              <h5 class="card-title">{{ client.name }}</h5>
+              <p class="card-text">
+                <strong>Age:</strong> {{ client.age }}<br>
+                <strong>Profession:</strong> {{ client.profession }}<br>
+                <strong>Insurance:</strong> {{ client.get_insurance_display }}<br>
+                <strong>Claim Status:</strong> {{ client.get_claim_status_display }}
+              </p>
+              <a href="{% url 'view_campaigncollectedclients' client.id %}" class="btn btn-primary">View Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <p class="text-center">No client added for this campaign.</p>
+    {% endif %}
+</div>
+
+
+  <!-- Bootstrap JS (optional, for interactive components) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+   <footer class="text-center text-lg-start" style="background-color: crimson; margin-top: 500px;">
+        <div class="container d-flex justify-content-center py-5">
+          <button type="button" class="btn btn-primary btn-lg btn-floating mx-2" style="background-color: #54456b;">
+            <i class="fab fa-facebook-f"></i>
+          </button>
+          <button type="button" class="btn btn-primary btn-lg btn-floating mx-2" style="background-color: #54456b;">
+            <i class="fab fa-youtube"></i>
+          </button>
+          <button type="button" class="btn btn-primary btn-lg btn-floating mx-2" style="background-color: #54456b;">
+            <i class="fab fa-instagram"></i>
+          </button>
+          <button type="button" class="btn btn-primary btn-lg btn-floating mx-2" style="background-color: #54456b;">
+            <i class="fab fa-twitter"></i>
+          </button>
+        </div>
+    
+        <!-- Copyright -->
+        <div class="text-center text-white p-3" style="background-color: rgba(0, 0, 0, 0.2);">
+          © 2025 Copyright:
+          <a class="text-white" href="">InsureLife.com</a>
+        </div>
+        <!-- Copyright -->
+      </footer>
+      
+    </div>
+</body>
+</html>

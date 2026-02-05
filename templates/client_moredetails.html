@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     {% load static %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script> 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insurance Company</title>
+   <style>
+    
+       @media (min-width:576px) {    
+            .vertical-nav {
+                position: fixed;
+                top: 56px;
+                left: 0;
+                width: 200px;
+                height: 100%;
+                background-color: #f8f8f8;
+                overflow-y: auto;
+                padding-top: 30px
+              }
+              
+              li:hover{
+                background-color: red;
+              }
+              
+            .navbar {
+                position: fixed;
+                 top: 0; 
+     width: 100%; 
+    /* z-index: 1000;   */
+            
+    }
+}
+.card {
+            border: none;
+            border-radius: 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .card-header {
+            background-color: #007bff;
+            color: white;
+            border-radius: 1rem 1rem 0 0;
+            font-size: 1.3rem;
+        }
+        .card-body p {
+            margin-bottom: 0.7rem;
+            padding: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        @media (max-width: 768px) {
+            .card-body p {
+                font-size: 0.95rem;
+            }
+        }
+</style>
+        
+
+
+   
+</head>
+<body style="background-image: url('{% static "image/admin.avif" %}');background-repeat:no-repeat;background-size:cover;">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand" href="" style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; margin-left: 30px;" >InsureLife</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                      <span class="navbar-toggler-icon"></span>
+                  </button>
+            <!-- (VERTICAL NAVBAR) -->
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav mr-auto flex-column vertical-nav bg-primary">
+            <li class="nav-item">
+              <a class="nav-link text-white" href="{% url 'agentdashboard' %}">Agent Dashboard
+              
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="{% url 'reset_password' %}">Reset Password</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="{% url 'edit_profile' %}">Edit Profile</a>
+            </li> 
+            <li class="nav-item ">
+              <a class="nav-link text-white" href="{% url 'view_profile' %}">View Profile</a>
+            </li>
+            </li>
+            <li class="nav-item"> 
+              <a class="nav-link text-white" href="{% url 'add_client' %}">Add Client</a>
+            </li>
+            <li class="nav-item"> 
+              <a class="nav-link text-white" href="{% url 'view_client' %}">View Client</a>
+            </li>
+            <li class="nav-item"> 
+              <a class="nav-link text-white" href="{% url 'alloted_campaign' %}">Alloted Campaign</a>
+            </li>
+            <a class="btn btn-warning" href="{% url 'logout' %}" role="button" style="width: 100px;margin-left: 30px;margin-top: 30px;">LogOut</a>
+      </ul>
+    </div>
+</nav>
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8" style="margin-top: 100px;">
+            <div class="card">
+                <div class="card-header">
+                    <strong>Client Detailed Information</strong>
+                </div>
+                <div class="card-body bg-light">
+                    <p><strong>Income Level:</strong> {{ client.income_level }}</p>
+                    <p><strong>Presence of Kids:</strong> {{ client.presence_of_kids|yesno:"Yes,No" }}</p>
+                    <p><strong>Source of Information:</strong> {{ client.source_of_information }}</p>
+                    <p><strong>Customer Service Satisfaction:</strong> {{ client.customer_service_satisfaction }}</p>
+                    <p><strong>Claim Satisfaction:</strong> {{ client.claim_satisfaction }}</p>
+                    <p><strong>Insurance Markup Area:</strong> {{ client.insurance_markup_area }}</p>
+                    <p><strong>Agent Visited Policy:</strong> {{ client.agent_visited_policy|yesno:"Yes,No" }}</p>
+                    <p><strong>Willingness to Purchase Insurance:</strong> {{ client.willingness_to_purchase_insurance|yesno:"Yes,No" }}</p>
+                    <p><strong>Willingness to Share Previous Insurance:</strong> {{ client.willingness_to_share_previous_insurance|yesno:"Yes,No" }}</p>
+                    <p><strong>Customer Preferences:</strong> {{ client.customer_preferences }}</p>
+                    <p><strong>Agent Notes:</strong> {{ client.agent_notes }}</p>
+                    <p><strong>Willingness to Switch Insurance:</strong> {{ client.willingness_to_switch_insurance|yesno:"Yes,No" }}</p>
+                    <p><strong>Existing Profile Details:</strong> {{ client.existing_profile_details }}</p>
+                    <p><strong>Company Name:</strong> {{ client.company_name }}</p>
+                    <p><strong>Insurance Type:</strong> {{ client.insurance }}</p>
+                    <p><strong>Claim Status:</strong> {{ client.claim_status }}</p>
+                    <a href="{% url 'client_back' %}" class="btn btn-success mt-3">Go Back</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<footer class="text-center text-lg-start" style="background-color: crimson; margin-top: 300px;">
+        <div class="container d-flex justify-content-center py-5">
+          <button type="button" class="btn btn-primary btn-lg btn-floating mx-2" style="background-color: #54456b;">
+            <i class="fab fa-facebook-f"></i>
+          </button>
+          <button type="button" class="btn btn-primary btn-lg btn-floating mx-2" style="background-color: #54456b;">
+            <i class="fab fa-youtube"></i>
+          </button>
+          <button type="button" class="btn btn-primary btn-lg btn-floating mx-2" style="background-color: #54456b;">
+            <i class="fab fa-instagram"></i>
+          </button>
+          <button type="button" class="btn btn-primary btn-lg btn-floating mx-2" style="background-color: #54456b;">
+            <i class="fab fa-twitter"></i>
+          </button>
+        </div>
+    
+        <!-- Copyright -->
+        <div class="text-center text-white p-3" style="background-color: rgba(0, 0, 0, 0.2);">
+          © 2025 Copyright:
+          <a class="text-white" href="">InsureLife.com</a>
+        </div>
+        <!-- Copyright -->
+      </footer>
+      
+    </div>
+</body>
+</html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     {% load static %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script> 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insurance Company</title>
+   <style>
+    
+       @media (min-width:576px) {    
+            .vertical-nav {
+                position: fixed;
+                top: 56px;
+                left: 0;
+                width: 200px;
+                height: 100%;
+                background-color: #f8f8f8;
+                overflow-y: auto;
+                padding-top: 30px
+              }
+              
+              li:hover{
+                background-color: red;
+              }
+              
+            .navbar {
+                position: fixed;
+                 top: 0; 
+     width: 100%; 
+    /* z-index: 1000;   */
+            
+    }
+}
+.form-container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .form-section {
+            margin-bottom: 20px;
+        }
+        .form-section h5 {
+            margin-bottom: 15px;
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 5px;
+        }
+ </style>
+        
+
+
+   
+</head>
+<body style="background-image: url('{% static "image/admin.avif" %}');background-repeat:no-repeat;background-size:cover;">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand" href="" style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; margin-left: 30px;" >InsureLife</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                      <span class="navbar-toggler-icon"></span>
+                  </button>
+            <!-- (VERTICAL NAVBAR) -->
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav mr-auto flex-column vertical-nav bg-primary">
+            <li class="nav-item">
+              <a class="nav-link text-white" href="{% url 'agentdashboard' %}">Agent Dashboard
+              
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="{% url 'reset_password' %}">Reset Password</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="{% url 'edit_profile' %}">Edit Profile</a>
+            </li> 
+            <li class="nav-item ">
+              <a class="nav-link text-white" href="{% url 'view_profile' %}">View Profile</a>
+            </li>
+            </li>
+            <li class="nav-item"> 
+              <a class="nav-link text-white" href="{% url 'add_client' %}">Add Client</a>
+            </li>
+            <li class="nav-item"> 
+              <a class="nav-link text-white" href="{% url 'view_client' %}">View Client</a>
+            </li>
+            <li class="nav-item"> 
+              <a class="nav-link text-white" href="{% url 'alloted_campaign' %}">View Campaign</a>
+            </li>
+            <a class="btn btn-warning" href="{% url 'logout' %}" role="button" style="width: 100px;margin-left: 30px;margin-top: 30px;">LogOut</a>
+      </ul>
+    </div>
+</nav>
+<div class="container mt-5 mb-5">
+    <div class="form-container" style="margin-top: 100px;">
+        <h2 class="mb-4 text-center">Edit Client</h2>
+       {% for message in messages %}
+         <div class="text-success">{{ message }}</div>
+      {% endfor %}
+  
+        <form method="post" action="" id="simpleForm">
+            {% csrf_token %}
+            
+            <!-- Basic Details -->
+            <div class="form-section">
+                <h5>Basic Details</h5>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="username">Full Name</label>
+                        <input type="text" class="form-control" id="username" name="name" required value="{{ client.name }}">
+                        <small id="usernameError" class="text-danger"></small>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="mobile">Phone Number</label>
+                        <input type="number" class="form-control" id="mobile" name="number" required  value="{{ client.number }}">
+                        <small id="mobileError" class="text-danger"></small>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <input type="address" class="form-control" id="address" name="address" value="{{ client.address }}"  required>
+
+                    </textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-4">
+                        <label for="age">Age</label>
+                        <input type="number" class="form-control" id="age" name="age" required   value="{{ client.age }}">
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label for="date_of_birth">Date of Birth</label>
+                        <input type="date" class="form-control" id="date_of_birth" name="date_of_birth" required  value="{{ client.date_of_birth|date:'Y-m-d' }}">
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label for="profession">Profession</label>
+                        <input type="text" class="form-control" id="profession" name="profession" required   value="{{ client.profession }}">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="qualification">Qualification</label>
+                        <input type="text" class="form-control" id="qualification" name="qualification" required  value="{{ client.qualification }}">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="annual_income">Annual Income</label>
+                        <input type="number" step="0.01" class="form-control" id="annual_income" name="annual_income" required  value="{{ client.annual_income }}">
+                    </div>
+                </div>
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                  <label for="aadhar_card_number">Aadhaar Card Number</label>
+                  <input type="text" class="form-control" id="aadhar_card_number" name="aadhar_card_number" required  value="{{ client.aadhar_card_number }}" >
+                  <small id="aadhaarFeedback" class="form-text text-muted">Enter a valid 12-digit Aadhaar number (e.g., 1234 5678 9012).</small>
+                </div>
+                <div class="form-group col-md-6">
+                  <label for="pan_card_number">PAN Card Number</label>
+                  <input type="text" class="form-control" id="pan_card_number" name="pan_card_number" maxlength="10" required  value="{{ client.pan_card_number }}">
+                  <small id="panFeedback" class="form-text text-muted">Enter a valid PAN number (e.g., ABCDE1234F).</small>
+                </div>
+            </div>
+                                    
+                 <!-- Additional Information -->
+               <div class="form-section">
+                <h5>Additional Information</h5>
+                
+                <div class="form-group">
+                    <label for="income_level">Income Level</label>
+                    <input type="text" class="form-control" id="income_level" name="income_level" required value="{{client.income_level}}">
+                </div>
+                <div class="form-check">
+                    
+                    <input class="form-check-input" type="checkbox" id="presence_of_kids" name="presence_of_kids" {% if client.presence_of_kids %}checked{% endif %} >
+                    <label class="form-check-label" for="presence_of_kids">Presence of Kids</label>
+                   
+                </div>
+            </div>
+
+           
+           
+                <div class="form-group">
+                    <label for="source_of_information">Source of Information</label>
+                    <input type="text" class="form-control" id="source_of_information" name="source_of_information" required value="{{client.source_of_information}}">
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="customer_service_satisfaction">Customer Service Satisfaction (1-10)</label>
+                        <input type="number" class="form-control" id="customer_service_satisfaction" name="customer_service_satisfaction" min="1" max="10" required value="{{client.customer_service_satisfaction}}">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="claim_satisfaction">Claim Satisfaction (1-10)</label>
+                        <input type="number" class="form-control" id="claim_satisfaction" name="claim_satisfaction" min="1" max="10" required value="{{client.claim_satisfaction}}">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="insurance_markup_area">Insurance Markup Area</label>
+                    <input type="text" class="form-control" id="insurance_markup_area" name="insurance_markup_area" required value="{{client.insurance_markup_area}}">
+                </div>
+                <div class="form-check">
+                    
+                    <input class="form-check-input" type="checkbox" id="agent_visited_policy" name="agent_visited_policy" {% if client.agent_visited_policy %}checked{% endif %}>
+                    <label class="form-check-label" for="agent_visited_policy">Agent Visited Policy</label>
+                   
+                </div>
+                <div class="form-check">
+                   
+                    <input class="form-check-input" type="checkbox" id="willingness_to_purchase_insurance" name="willingness_to_purchase_insurance" {% if client.willingness_to_purchase_insurance %}checked{% endif %}>
+                    <label class="form-check-label" for="willingness_to_purchase_insurance">Willingness to Purchase Insurance</label>
+                    
+                </div>
+                <div class="form-check">
+                   
+                    <input class="form-check-input" type="checkbox" id="willingness_to_share_previous_insurance" name="willingness_to_share_previous_insurance" {% if client.willingness_to_share_previous_insurance %}checked{% endif %}>
+                    <label class="form-check-label" for="willingness_to_share_previous_insurance">Willingness to Share Previous Insurance</label>
+                   
+                </div>
+                <div class="form-group">
+                    <label for="customer_preferences">Customer Preferences</label>
+                    <input type="text" class="form-control" id="customer_preferences" name="customer_preferences"  required value="{{client.customer_preferences}}">
+                </div>
+                <div class="form-group">
+                    <label for="agent_notes">Agent Notes</label>
+                    <input type="text" class="form-control" id="agent_notes" name="agent_notes" value="{{client.agent_notes}}" required></textarea>
+                </div>
+                <div class="form-check">
+                    
+                    <input class="form-check-input" type="checkbox" id="willingness_to_switch_insurance" name="willingness_to_switch_insurance" {% if client.willingness_to_switch_insurance %}checked{% endif %}>
+                    <label class="form-check-label" for="willingness_to_switch_insurance">Willingness to Switch Over to Another Insurance</label>
+                    
+                </div>
+                <div class="form-group">
+                    <label for="existing_profile_details">Existing Profile Details</label>
+                    <input type="text" class="form-control" id="existing_profile_details" name="existing_profile_details" value="{{client.existing_profile_details}}" required></textarea>
+                </div>
+            </div>
+
+            <!-- Selection Fields -->
+            <div class="form-section">
+    <h5>Selection Fields</h5>
+    <div class="form-group">
+        <label>Company Name</label><br>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="company_name" id="company_a" value="company_a" required
+                {% if client.company_name == 'company_a' %}checked{% endif %}>
+            <label class="form-check-label" for="company_a">Company A</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="company_name" id="company_b" value="company_b"
+                {% if client.company_name == 'company_b' %}checked{% endif %}>
+            <label class="form-check-label" for="company_b">Company B</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="company_name" id="company_c" value="company_c"
+                {% if client.company_name == 'company_c' %}checked{% endif %}>
+            <label class="form-check-label" for="company_c">Company C</label>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Insurance Type</label><br>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="insurance" id="life" value="life" required
+                {% if client.insurance == 'life' %}checked{% endif %}>
+            <label class="form-check-label" for="life">Life Insurance</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="insurance" id="health" value="health"
+                {% if client.insurance == 'health' %}checked{% endif %}>
+            <label class="form-check-label" for="health">Health Insurance</label>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Claim Status</label><br>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="claim_status" id="approved" value="approved" required
+                {% if client.claim_status == 'approved' %}checked{% endif %}>
+            <label class="form-check-label" for="approved">Approved</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="claim_status" id="pending" value="pending"
+                {% if client.claim_status == 'pending' %}checked{% endif %}>
+            <label class="form-check-label" for="pending">Pending</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="claim_status" id="rejected" value="rejected"
+                {% if client.claim_status == 'rejected' %}checked{% endif %}>
+            <label class="form-check-label" for="rejected">Rejected</label>
+        </div>
+    </div>
+</div>
+
+            <button type="submit" class="btn btn-primary btn-block">Save Changes</button>
+        </form>
+    </div>
+</div>
+<script>
+    username = document.getElementById("username");
+    mobileInput = document.getElementById("mobile"); 
+    mobileInput.addEventListener("input", validateMobileNumber);
+    username.addEventListener("input", validateUsername);
+
+     function validateMobileNumber() {
+                                  const mobilePattern = /^[0-9]{0,10}$/; // Allow up to 10 digits
+                                if (!mobilePattern.test(mobileInput.value)) {
+                                    mobileError.textContent = "Only digits are allowed.";
+                                 return;
+                                }
+                        
+                          if (mobileInput.value.length < 10) {
+                            mobileError.textContent = "Mobile number must be 10 digits.";
+                          } else {
+                            mobileError.textContent = ""; // Clear error
+                          }
+                        }
+                        function validateUsername() {
+  const usernameError = document.getElementById("usernameError");
+  if (username.value.length < 6) {
+    usernameError.textContent = "Username must be at least 6 characters.";
+  } else {
+    usernameError.textContent = ""; // Clear error
+  }
+}
+           document.getElementById("simpleForm").addEventListener("submit", function (event) {
+    if (username.value.length < 6  || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value) || mobileInput.value.length !== 10 || !/^[0-9]{10}$/.test(mobileInput.value)) {
+    event.preventDefault(); // Stop form submission
+    alert("Please fix the errors before submitting the form.");
+    
+  }
+});
+document.getElementById('aadhar_card_number').addEventListener('input', function () {
+  let input = this.value.replace(/\D/g, '').substring(0, 12);
+  let formatted = input.replace(/(.{4})/g, '$1 ').trim();
+  this.value = formatted;
+
+  const regex = /^[2-9]{1}[0-9]{3}\s[0-9]{4}\s[0-9]{4}$/;
+  const feedback = document.getElementById('aadhaarFeedback');
+
+  if (regex.test(formatted)) {
+    feedback.textContent = '✅ Valid Aadhaar number';
+    feedback.classList.remove('text-danger');
+    feedback.classList.add('text-success');
+    this.classList.remove('is-invalid');
+    this.classList.add('is-valid');
+  } else {
+    feedback.textContent = '❌ Invalid Aadhaar number';
+    feedback.classList.remove('text-success');
+    feedback.classList.add('text-danger');
+    this.classList.remove('is-valid');
+    this.classList.add('is-invalid');
+  }
+});
+document.getElementById('pan_card_number').addEventListener('input', function () {
+  const input = this.value.toUpperCase();
+  this.value = input;
+  const regex = /^[A-Z]{5}[0-9]{4}[A-Z]$/;
+  const feedback = document.getElementById('panFeedback');
+
+  if (regex.test(input)) {
+    feedback.textContent = '✅ Valid PAN number';
+    feedback.classList.remove('text-danger');
+    feedback.classList.add('text-success');
+    this.classList.remove('is-invalid');
+    this.classList.add('is-valid');
+  } else {
+    feedback.textContent = '❌ Invalid PAN number';
+    feedback.classList.remove('text-success');
+    feedback.classList.add('text-danger');
+    this.classList.remove('is-valid');
+    this.classList.add('is-invalid');
+  }
+});
+</script>
+
+<footer class="text-center text-lg-start" style="background-color: crimson;">
+        <div class="container d-flex justify-content-center py-5">
+          <button type="button" class="btn btn-primary btn-lg btn-floating mx-2" style="background-color: #54456b;">
+            <i class="fab fa-facebook-f"></i>
+          </button>
+          <button type="button" class="btn btn-primary btn-lg btn-floating mx-2" style="background-color: #54456b;">
+            <i class="fab fa-youtube"></i>
+          </button>
+          <button type="button" class="btn btn-primary btn-lg btn-floating mx-2" style="background-color: #54456b;">
+            <i class="fab fa-instagram"></i>
+          </button>
+          <button type="button" class="btn btn-primary btn-lg btn-floating mx-2" style="background-color: #54456b;">
+            <i class="fab fa-twitter"></i>
+          </button>
+        </div>
+    
+        <!-- Copyright -->
+        <div class="text-center text-white p-3" style="background-color: rgba(0, 0, 0, 0.2);">
+          © 2025 Copyright:
+          <a class="text-white" href="">InsureLife.com</a>
+        </div>
+        <!-- Copyright -->
+      </footer>
+      
+    </div>
+</body>
+</html>
+        
+      
+      
+     

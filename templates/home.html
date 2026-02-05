@@ -1,0 +1,428 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+     {% load static %}
+  <meta charset="UTF-8">
+  <title>Insurance Company</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap and Font Awesome -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+  <style>
+    .hero-section {
+  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('your-hero-image.jpg') center/cover no-repeat;
+  color: white;
+  padding: 60px 0;
+  text-align: center;
+}
+
+.section-title {
+  margin: 40px 0 30px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.border-top-primary {
+  border-top: 4px solid #007bff;
+}
+.border-top-success {
+  border-top: 4px solid #28a745;
+}
+.border-top-danger {
+  border-top: 4px solid #dc3545;
+}
+
+.feature-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 70px;
+  width: 70px;
+  border-radius: 50%;
+  background-color: #e9ecef;
+  margin: 0 auto;
+}
+    body {
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .navbar-brand {
+      font-size: 28px;
+      font-weight: bold;
+      color: #007bff !important;
+    }
+    
+    /* .hero-section {
+      padding: 100px 0;
+      background-color: rgba(255, 255, 255, 0.85); 
+      text-align: center;
+    } */
+
+    .hero-section h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #0056b3;
+    }
+
+    .hero-section p {
+      font-size: 1.2rem;
+      color: #444;
+      margin-top: 15px;
+    }
+
+    /* .section-title {
+      font-size: 90px;
+      font-weight: 600;
+    
+      text-align: center;
+      font-family: 'Times New Roman', Times, serif;
+      
+    } */
+    .card {
+      transition: all 0.3s ease-in-out;
+      border: none;
+      border-radius: 12px;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-img-top {
+      height: 200px;
+      object-fit: cover;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+    }
+    /* .testimonials-section {
+  background-color: #f8f9fa;
+} */
+
+.testimonials-section h2 {
+  font-weight: bold;
+  color: #007bff;
+}
+
+.card {
+  border: none;
+  border-radius: 10px;
+}
+
+.card-body {
+  padding: 2rem;
+}
+
+.card-title {
+  margin-top: 1rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.card-text {
+  font-size: 1rem;
+  color: #6c757d;
+  margin: 1rem 0;
+}
+
+.text-warning i {
+  margin: 0 2px;
+}
+/* .about-us {
+  background-color: #f8f9fa;
+} */
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #343a40;
+}
+
+.about-us .lead {
+  font-size: 1.1rem;
+  color: #6c757d;
+}
+
+.about-us ul {
+  padding-left: 0;
+}
+
+.about-us ul li {
+  font-size: 1rem;
+  color: #495057;
+}
+
+.about-us .btn-primary {
+  background-color: #007bff;
+  border-color: #007bff;
+}
+
+
+   
+  </style>
+</head>
+<body style="background-image: url('{% static "image/home.avif" %}');background-repeat:no-repeat;background-size:100%;">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-sm navbar-light bg-white shadow-sm fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#" style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; font-size:25px; margin-left: 30px;">InsureLife</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'home' %}" style="color: black;">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'login1' %}" style="color: black;">Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'contactus' %}" style="color: black;">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+
+   <section class="hero-section">
+    <div class="container">
+      <h1>Welcome to Insurance Company</h1>
+      <p>Affordable, reliable insurance for your life, health, car, and home.</p>
+    </div>
+  </section>
+
+
+<!-- Services Section -->
+ <br><br>
+ <section class="container">
+    <h2 class="section-title">Our Services</h2>
+    <div class="row text-center">
+      <div class="col-md-4">
+        <div class="card shadow-sm p-4 border-top-primary" >
+          <div class="feature-icon bg-icon-primary mb-3">
+          <i class="fas fa-heartbeat fa-3x text-primary mb-3"></i>
+          </div>
+          <h5>Health Insurance</h5>
+          <p>Comprehensive health plans tailored for you and your family.</p>
+        </div>
+      </div>
+   
+      <div class="col-md-4">
+        <div class="card shadow-sm p-4 border-top-success">
+          <div class="feature-icon bg-icon-success mb-3">
+            <i class="fas fa-car fa-3x text-primary mb-3"></i>
+          </div>
+          <h5>Car Insurance</h5>
+          <p>Protect your vehicle with our budget-friendly car insurance policies.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm p-4 border-top-danger">
+          <div class="feature-icon bg-icon-danger mb-3">
+           <i class="fas fa-home fa-3x text-primary mb-3"></i>
+          </div>
+          <h5>Home Insurance</h5>
+          <p>Secure your home and valuables with our trusted coverage plans.</p>
+        </div>
+      </div>
+    </div>
+     
+  </section>
+
+     <!-- Testimonials Section -->
+<section class="testimonials-section py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5">What Our Clients Say</h2>
+    <div class="row">
+      <!-- Testimonial 1 -->
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body text-center">
+            <img src="data:image/jpeg;base64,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" alt="Client 1" class="rounded-circle mb-3">
+            <h5 class="card-title">Anjali Menon</h5>
+            <p class="card-text">"InsureLife provided me with the best health insurance plan. Their support team is always ready to assist."</p>
+            <div class="text-warning">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star-half-alt"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Testimonial 2 -->
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body text-center">
+            <img src="https://static.vecteezy.com/system/resources/thumbnails/048/632/363/small/male-doctor-in-gray-suit-and-tie-with-neutral-gray-background-free-photo.jpg" alt="Client 2" class="rounded-circle mb-3">
+            <h5 class="card-title">Rahul Nair</h5>
+            <p class="card-text">"Their car insurance policy is comprehensive and affordable. Highly recommended!"</p>
+            <div class="text-warning">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="far fa-star"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Testimonial 3 -->
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body text-center">
+            <img src="data:image/jpeg;base64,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" alt="Client 3" class="rounded-circle mb-3">
+            <h5 class="card-title">Priya Varma</h5>
+            <p class="card-text">"I insured my shop with InsureLife. The process was smooth, and the coverage is excellent."</p>
+            <div class="text-warning">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star-half-alt"></i>
+              <i class="far fa-star"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- About Us Section -->
+<section class="about-us py-5 bg-light">
+  <div class="container">
+    <div class="row align-items-center">
+      <!-- Text Content -->
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <h2 class="section-title mb-4">About Us</h2>
+        <p class="lead text-muted">
+          At <strong>InsureLife</strong>, we are committed to providing comprehensive and affordable insurance solutions that safeguard the health, assets, and future of individuals and businesses. Established in 2010, our mission is to deliver peace of mind through tailored insurance products and exceptional customer service.
+        </p>
+        <ul class="list-unstyled mt-4">
+          <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Trusted by thousands across Kerala</li>
+          <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Customized insurance plans to fit your needs</li>
+          <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> 24/7 customer support and claim assistance</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary mt-4">Contact Us</a>
+      </div>
+      <!-- Image Content -->
+      <div class="col-lg-6">
+        <img src="https://media.istockphoto.com/id/1334574095/photo/insurance-concept-businessman-holding-red-umbrella-on-falling-rain-with-protect-with-icon.jpg?s=612x612&w=0&k=20&c=PfHLsHKqiSIFywuvrmwIrJy1mMvpok0CZJuG3KWLRFw=" alt="About Us" class="img-fluid rounded shadow">
+      </div>
+    </div>
+  </div>
+</section>
+
+ <footer class="text-center text-white" style="background-color: #3f51b5">
+    <!-- Grid container -->
+    <div class="container">
+      <!-- Section: Links -->
+      <section class="mt-5">
+        <!-- Grid row-->
+        <div class="row text-center d-flex justify-content-center pt-5">
+          <!-- Grid column -->
+          <div class="col-md-2">
+            <h6 class="text-uppercase font-weight-bold">
+              <a href="#!" class="text-white">About us</a>
+            </h6>
+          </div>
+          <!-- Grid column -->
+
+          <!-- Grid column -->
+          <div class="col-md-2">
+            <h6 class="text-uppercase font-weight-bold">
+              <a href="#!" class="text-white">Insurance</a>
+            </h6>
+          </div>
+          <!-- Grid column -->
+
+          <!-- Grid column -->
+          <div class="col-md-2">
+            <h6 class="text-uppercase font-weight-bold">
+              <a href="#!" class="text-white">Awards</a>
+            </h6>
+          </div>
+          <!-- Grid column -->
+
+          <!-- Grid column -->
+          <div class="col-md-2">
+            <h6 class="text-uppercase font-weight-bold">
+              <a href="#!" class="text-white">Help</a>
+            </h6>
+          </div>
+          <!-- Grid column -->
+
+          <!-- Grid column -->
+          <div class="col-md-2">
+            <h6 class="text-uppercase font-weight-bold">
+              <a href="#!" class="text-white">Contact</a>
+            </h6>
+          </div>
+          <!-- Grid column -->
+        </div>
+        <!-- Grid row-->
+      </section>
+      <!-- Section: Links -->
+
+      <hr class="my-5" />
+
+      <!-- Section: Text -->
+      <section class="mb-5">
+        <div class="row d-flex justify-content-center">
+          <div class="col-lg-8">
+            <p>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt
+              distinctio earum repellat quaerat voluptatibus placeat nam,
+              commodi optio pariatur est quia magnam eum harum corrupti
+              dicta, aliquam sequi voluptate quas.
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- Section: Text -->
+
+      <!-- Section: Social -->
+      <section class="text-center mb-5">
+        <a href="" class="text-white me-4">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="" class="text-white me-4">
+          <i class="fab fa-twitter"></i>
+        </a>
+        <a href="" class="text-white me-4">
+          <i class="fab fa-google"></i>
+        </a>
+        <a href="" class="text-white me-4">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="" class="text-white me-4">
+          <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="" class="text-white me-4">
+          <i class="fab fa-github"></i>
+        </a>
+      </section>
+      <!-- Section: Social -->
+    </div>
+    <!-- Grid container -->
+
+    <!-- Copyright -->
+    <div
+         class="text-center p-3"
+         style="background-color: rgba(0, 0, 0, 0.2)"
+         >
+      © 2025 Copyright:
+      <a class="text-white" href="https://mdbootstrap.com/"
+         >InsureLife.com</a
+        >
+    </div>
+    <!-- Copyright -->
+  </footer>
+  <!-- Footer -->
+</div>
+<!-- End of .container -->
+
+</body>
+</html> 
